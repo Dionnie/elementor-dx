@@ -96,6 +96,10 @@ class Elementor_DX_Core
 
         // 7. CH Ruler (NEW)
         wp_enqueue_script('elementor-dx-em-ruler', ELEMENTOR_DX_URL . 'assets/js/elementor-dx-em-ruler.js', [], '1.0.0', true);
+
+
+        // 7. Ghost Revealer
+        wp_enqueue_script('elementor-dx-hidden-revealer', ELEMENTOR_DX_URL . 'assets/js/elementor-dx-hidden-revealer.js', [], '1.0.0', true);
         // 8. Grid Menu (Main Trigger UI) - MUST BE LOADED LAST
         wp_enqueue_script('elementor-dx-menu', ELEMENTOR_DX_URL . 'assets/js/elementor-dx-menu.js', [], '1.0.0', true);
     }

@@ -302,7 +302,6 @@ class ElementorDXGridMenu {
     this.triggerBtn.classList.remove("is-hidden");
   }
 }
-
 // ----------------------------------------------------
 // GLOBAL INITIALIZATION & REGISTRATION
 // ----------------------------------------------------
@@ -333,12 +332,16 @@ document.addEventListener("DOMContentLoaded", () => {
   if (typeof ElementorDXSpacing !== "undefined")
     window.dxSpacing = new ElementorDXSpacing();
 
+  // Initialize the Ghost Revealer! (This was missing)
+  if (typeof ElementorDXHiddenRevealer !== "undefined")
+    window.dxHiddenRevealer = new ElementorDXHiddenRevealer();
+
   // 2. Initialize the Grid Menu
   window.dxGridMenu = new ElementorDXGridMenu({
     items: [
       {
         title: "Color Importer",
-        icon: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20z"></path><path d="M12 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path><path d="M7 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path><path d="M17 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path><path d="M12 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg>`,
+        icon: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20z"></path><path d="M12 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path><path d="M7 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path><path d="M17 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path><path d="M12 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg>`,
         action: () => {
           if (window.dxColorImporter) window.dxColorImporter.open();
         },
@@ -348,7 +351,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       {
         title: "Typography Tools",
-        icon: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>`,
+        icon: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>`,
         action: () => {
           if (window.dxTypographyImporter) window.dxTypographyImporter.open();
         },
@@ -360,7 +363,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       {
         title: "Toggle 8pt Grid",
-        icon: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>`,
+        icon: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>`,
         action: () => {
           if (window.dxGridOverlay) {
             window.dxGridOverlay.toggle();
@@ -377,7 +380,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       {
         title: "Hierarchy Lens",
-        icon: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a10 10 0 0 0 0 20z" fill="currentColor"></path></svg>`,
+        icon: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a10 10 0 0 0 0 20z" fill="currentColor"></path></svg>`,
         action: () => {
           if (window.dxHierarchy) {
             window.dxHierarchy.toggle();
@@ -392,7 +395,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       {
         title: "Naked Wireframe",
-        icon: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>`,
+        icon: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>`,
         action: () => {
           if (window.dxWireframe) {
             window.dxWireframe.toggle();
@@ -409,7 +412,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       {
         title: "Class Finder",
-        icon: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><rect x="9" y="9" width="6" height="6"></rect></svg>`,
+        icon: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><rect x="9" y="9" width="6" height="6"></rect></svg>`,
         action: () => {
           if (window.dxClassFinder) window.dxClassFinder.open();
         },
@@ -419,7 +422,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       {
         title: "EM Ruler",
-        icon: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="2" ry="2"></rect><line x1="7" y1="9" x2="7" y2="12"></line><line x1="11" y1="9" x2="11" y2="12"></line><line x1="15" y1="9" x2="15" y2="12"></line></svg>`,
+        icon: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="6" rx="2" ry="2"></rect><line x1="7" y1="9" x2="7" y2="12"></line><line x1="11" y1="9" x2="11" y2="12"></line><line x1="15" y1="9" x2="15" y2="12"></line></svg>`,
         action: () => {
           if (window.dxEmRuler) {
             window.dxEmRuler.toggle();
@@ -430,6 +433,16 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         getState: () => {
           return window.dxEmRuler && window.dxEmRuler.getState();
+        },
+      },
+      {
+        title: "Ghost Revealer",
+        icon: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`,
+        action: () => {
+          if (window.dxHiddenRevealer) window.dxHiddenRevealer.toggle();
+        },
+        getState: () => {
+          return window.dxHiddenRevealer?.getState();
         },
       },
     ],
